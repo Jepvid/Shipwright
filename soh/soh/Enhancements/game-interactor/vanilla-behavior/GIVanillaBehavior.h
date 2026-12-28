@@ -742,14 +742,62 @@ typedef enum {
     // true
     // ```
     // #### `args`
+    // - `*PlayState`
+    VB_DRAW_ATTENTION_RETICLE,
+
+    // #### `result`
+    // ```c
+    // CVarGetInteger(CVAR_ENHANCEMENT("EnemyHealthBar"), 0)
+    // ```
+    // #### `args`
+    // - `*PlayState`
+    VB_DRAW_ENEMY_HEALTH_BAR,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
     // - None
     VB_DRAW_EPONA_BOOST_CARROTS,
+
+    // #### `result`
+    // ```c
+    // (pauseCtx->state == 6) && (pauseCtx->unk_1E4 == 3)
+    // ```
+    // #### `args`
+    // - `*PlayState`
+    VB_DRAW_EQUIP_ANIMATION,
 
     // #### `args`
     // - `Player*` player
     // - `PlayState*` play
     VB_DRAW_HOOKSHOT_CHAIN,
     VB_DRAW_HOOKSHOT_TIP,
+
+    // #### `result`
+    // ```c
+    // gSaveContext.gameMode == GAMEMODE_NORMAL
+    // ```
+    // #### `args`
+    // - `*PlayState`
+    VB_DRAW_HUD,
+
+    // #### `result`
+    // ```c
+    // CVarGetInteger(CVAR_ENHANCEMENT("DrawLineupTick"), 0)
+    // ```
+    // #### `args`
+    // - `*PlayState`
+    VB_DRAW_LINEUP_TICK,
+
+    // #### `result`
+    // ```c
+    // (play->pauseCtx.state != 0) || (play->pauseCtx.debugState != 0)
+    // ```
+    // #### `args`
+    // - `*PlayState`
+    VB_DRAW_PAUSE_MENU,
 
     // #### `result`
     // ```c

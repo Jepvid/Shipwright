@@ -3,6 +3,7 @@
 #include "soh/Enhancements/game-interactor/GameInteractor.h"
 #include "soh/Enhancements/game-interactor/vanilla-behavior/GIVanillaBehavior.h"
 #include "soh/Enhancements/cosmetics/cosmeticsTypes.h"
+#include "soh/Enhancements/DualScreenHud/DualScreenHud.h"
 #include "soh/ShipInit.hpp"
 #include "textures/icon_item_24_static/icon_item_24_static.h"
 
@@ -128,7 +129,9 @@ void RegisterVisualAgony() {
     COND_VB_SHOULD(VB_RUMBLE_FOR_SECRET, CVAR_VISUAL_AGONY_VALUE, {
         Player* player = va_arg(args, Player*);
         double temp = va_arg(args, double);
+        DualScreenHud_BeginDraw();
         DrawVisualAgony(player, temp);
+        DualScreenHud_EndDraw();
         if (*should == true && !SHOULD_HIDE_VISUAL_AGONY) {
             Audio_PlaySfxGeneral(NA_SE_SY_MESSAGE_WOMAN, &gSfxDefaultPos, 4, &gSfxDefaultFreqAndVolScale,
                                  &gSfxDefaultFreqAndVolScale, &gSfxDefaultReverb);

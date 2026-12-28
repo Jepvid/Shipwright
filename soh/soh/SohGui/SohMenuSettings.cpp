@@ -1,6 +1,7 @@
 #include "SohMenu.h"
 #include "soh/Notification/Notification.h"
 #include "soh/Enhancements/enhancementTypes.h"
+#include "soh/Enhancements/DualScreenHud/DualScreenHud.h"
 #include "SohModals.h"
 #include "soh/OTRGlobals.h"
 #include <soh/GameVersions.h>
@@ -53,6 +54,14 @@ static const std::map<int32_t, const char*> textureFilteringMap = {
 
 static const std::map<int32_t, const char*> notificationPosition = {
     { 0, "Top Left" }, { 1, "Top Right" }, { 2, "Bottom Left" }, { 3, "Bottom Right" }, { 4, "Hidden" },
+};
+
+static const std::map<int32_t, const char*> dualScreenHudPositions = {
+    { DUAL_SCREEN_HUD_SEPARATE_WINDOW, "Separate Window" },
+    { DUAL_SCREEN_HUD_BOTTOM, "Single Window: Bottom" },
+    { DUAL_SCREEN_HUD_TOP, "Single Window: Top" },
+    { DUAL_SCREEN_HUD_LEFT, "Single Window: Left" },
+    { DUAL_SCREEN_HUD_RIGHT, "Single Window: Right" },
 };
 
 static const std::map<int32_t, const char*> bootSequenceLabels = {
@@ -456,6 +465,22 @@ void SohMenu::AddMenuSettings() {
 
     path.column = SECTION_COLUMN_2;
     AddWidget(path, "Advanced Graphics Options", WIDGET_SEPARATOR_TEXT);
+    AddWidget(path, "Toggle Dual Screen HUD", WIDGET_WINDOW_BUTTON)
+        .CVar(CVAR_WINDOW("DualScreenHud"))
+        .RaceDisable(false)
+        .WindowName("Dual Screen HUD")
+        .HideInSearch(true)
+        .Options(WindowButtonOptions()
+                     .Tooltip("Moves the HUD and pause menu to a second screen.")
+                     .EmbedWindow(false));
+    AddWidget(path, "Dual Screen HUD Position", WIDGET_CVAR_COMBOBOX)
+        .CVar(CVAR_SETTING("DualScreenHudPosition"))
+        .RaceDisable(false)
+        .Options(ComboboxOptions()
+                     .Tooltip("Separate Window can be placed on a second monitor. The other options keep the HUD in "
+                              "the game window, on the selected side. Drag the divider to resize it.")
+                     .ComboMap(dualScreenHudPositions)
+                     .DefaultIndex(DUAL_SCREEN_HUD_SEPARATE_WINDOW));
 
     // Controls
     path.sidebarName = "Controls";

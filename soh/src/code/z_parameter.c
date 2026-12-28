@@ -5407,7 +5407,7 @@ void Interface_Draw(PlayState* play) {
             gDPSetEnvColor(OVERLAY_DISP++, 0, 0, 0, 0);
         }
 
-        if (CVarGetInteger(CVAR_ENHANCEMENT("DrawLineupTick"), 0)) {
+        if (GameInteractor_Should(VB_DRAW_LINEUP_TICK, CVarGetInteger(CVAR_ENHANCEMENT("DrawLineupTick"), 0), play)) {
             Interface_DrawLineupTick(play);
         }
 
@@ -5422,14 +5422,17 @@ void Interface_Draw(PlayState* play) {
                 gSPMatrix(OVERLAY_DISP++, interfaceCtx->view.projectionFlippedPtr,
                           G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
             }
-            Attention_Draw(&play->actorCtx.targetCtx, play); // Draw Z-Target
+            if (GameInteractor_Should(VB_DRAW_ATTENTION_RETICLE, true, play)) {
+                Attention_Draw(&play->actorCtx.targetCtx, play); // Draw Z-Target
+            }
             if (CVarGetInteger(CVAR_ENHANCEMENT("MirroredWorld"), 0)) {
                 gSPMatrix(OVERLAY_DISP++, interfaceCtx->view.projectionPtr,
                           G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
             }
 
             // Render enemy health bar after Z-target to leverage set variables
-            if (CVarGetInteger(CVAR_ENHANCEMENT("EnemyHealthBar"), 0)) {
+            if (GameInteractor_Should(VB_DRAW_ENEMY_HEALTH_BAR, CVarGetInteger(CVAR_ENHANCEMENT("EnemyHealthBar"), 0),
+                                      play)) {
                 Interface_DrawEnemyHealthBar(&play->actorCtx.targetCtx, play);
             }
         }
@@ -5749,7 +5752,7 @@ void Interface_Draw(PlayState* play) {
         func_8008A994(interfaceCtx);
         svar3 = 16;
 
-        if ((pauseCtx->state == 6) && (pauseCtx->unk_1E4 == 3)) {
+        if (GameInteractor_Should(VB_DRAW_EQUIP_ANIMATION, (pauseCtx->state == 6) && (pauseCtx->unk_1E4 == 3), play)) {
             // Inventory Equip Effects
             gSPSegment(OVERLAY_DISP++, 0x08, pauseCtx->iconItemSegment);
             Gfx_SetupDL_42Overlay(play->state.gfxCtx);

@@ -1285,11 +1285,12 @@ skip:
 }
 
 void Play_DrawOverlayElements(PlayState* play) {
-    if ((play->pauseCtx.state != 0) || (play->pauseCtx.debugState != 0)) {
+    if (GameInteractor_Should(VB_DRAW_PAUSE_MENU,
+                              (play->pauseCtx.state != 0) || (play->pauseCtx.debugState != 0), play)) {
         KaleidoScopeCall_Draw(play);
     }
 
-    if (gSaveContext.gameMode == GAMEMODE_NORMAL) {
+    if (GameInteractor_Should(VB_DRAW_HUD, gSaveContext.gameMode == GAMEMODE_NORMAL, play)) {
         Interface_Draw(play);
     }
 
